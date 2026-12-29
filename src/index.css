@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1f1d4e;
+  --color-secondary: #6f5bd8;
+  --color-accent: #f2557a;
+
+  --color-background: #faf9ff;
+  --color-surface: #ffffff;
+
+  --color-purple-light: #ece8ff;
+  --color-coral-light: #ffe6ec;
+
+  --font-arabic: "IBM Plex Sans Arabic", sans-serif;
+  --font-english: "IBM Plex Sans Variable", sans-serif;
+}
+
+/* Global Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+  margin: 0;
+  font-family: var(--font-arabic);
+  color: var(--color-primary);
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #ECE8FF 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 100% 35%,
+      #FFE6EC 0%,
+      transparent 25%
+    ),
+    var(--color-background);
+}
+
+  button {
+    cursor: pointer;
+  }
+
+  /* 3D Phone Design */
+
+.phone-frame {
+  transform:
+    perspective(1000px)
+    rotateX(5deg)
+    rotateY(-15deg)
+    rotateZ(-9deg);
+
+  box-shadow:
+    -3px 3px 0 #514980,
+    -6px 6px 0 #373064,
+    -9px 9px 0 #1F1D4E,
+    -15px 24px 30px rgba(31, 29, 78, 0.25);
+
+  transition: transform 0.5s ease;
+}
+
+.phone-frame:hover {
+  transform:
+    perspective(1000px)
+    rotateX(0deg)
+    rotateY(-5deg)
+    rotateZ(-3deg);
+}
+
+
+.phone-background {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+
+  background: linear-gradient(
+    145deg,
+    #ECE8FF,
+    #D5CBFF
+  );
+
+  border-radius: 45% 55% 63% 37% / 54% 40% 60% 46%;
+
+  transform: rotate(-18deg);
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 639px) {
+  .phone-frame {
+    transform: perspective(1000px)
+      rotateY(-8deg)
+      rotateZ(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-frame {
+    transition: none;
+  }
+}
+
+
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+}
