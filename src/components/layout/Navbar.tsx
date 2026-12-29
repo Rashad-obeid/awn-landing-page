@@ -13,14 +13,10 @@ function Navbar() {
     <header className="sticky top-0 z-50 bg-background/75 backdrop-blur-md">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center h-20">
-          <a
-            href="#home"
-            className="justify-self-start flex flex-col items-center"
-          >
-            <div className="justify-self-start">
-              <Logo className="h-12 sm:h-14" />
-            </div>
-          </a>
+          
+          <div className="justify-self-start min-w-0">
+            <Logo className="h-12 sm:h-14" />
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-10">

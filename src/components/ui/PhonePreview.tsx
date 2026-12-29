@@ -59,9 +59,9 @@ function PhonePreview() {
 
   const CurrentIcon = screens[activeScreen].icon;
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4 overflow-x-hidden">
       {/* Phone Container */}
-      <div className="relative w-full flex items-center justify-center py-8 px-3 sm:px-8">
+      <div className="relative w-full flex items-center justify-center py-8 px-3 sm:px-8 overflow-hidden">
         {/* Background Circle */}
         <div
           className="absolute phone-background pointer-events-none"

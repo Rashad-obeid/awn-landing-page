@@ -14,6 +14,11 @@
   --font-arabic: "IBM Plex Sans Arabic", sans-serif;
   --font-english: "IBM Plex Sans Variable", sans-serif;
 }
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 /* Global Styles */
 @layer base {
@@ -118,6 +123,12 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 639px) {
+  .phone-background {
+    width: 85%;
+    max-width: 320px;
   }
 }
 }
